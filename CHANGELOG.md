@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.23.6](https://github.com/VerifiedJoseph/intruder-alert/releases/tag/v1.23.6) - 2026-12-01
+
+- Updated chart.js from 4.6.1 to 4.6.2 ([`1cddd87`](https://github.com/VerifiedJoseph/intruder-alert/commit/1cddd879a18fbb582989f079eba193fca88e7da4))
+- Updated spacetime from 7.17.0 to 7.18.0 ([`017172a`](https://github.com/VerifiedJoseph/intruder-alert/commit/017172a3d8caca6022cd80f736d434c51d58f6f5))
+- Updated geoip2/geoip2 from 3.4.0 to 3.5.0 ([`06aa86f`](https://github.com/VerifiedJoseph/intruder-alert/commit/06aa86fe306adbf9aaa3faabcdf96380d7b91ba2))
+- Dockerfile: Updated composer from 2.10.3 to 2.11.2 ([`e9c8dfe`](https://github.com/VerifiedJoseph/intruder-alert/commit/e9c8dfe8970875e3a176972d80162813682c983d))
+- Dockerfile: Updated node from 22.23.4-alpine3.24 to 22.23.5-alpine3.24 ([`0c3f3e9`](https://github.com/VerifiedJoseph/intruder-alert/commit/0c3f3e9e3e4c4271822ca1723713a75b84831f19))
+- Dockerfile: Updated php from 8.3.36-fpm-alpine3.24 to 8.3.37-fpm-alpine3.24 ([`05d0892`](https://github.com/VerifiedJoseph/intruder-alert/commit/05d0892e74d41733fc31e843d33e225eb4d0d679))
+
 ## [1.23.5](https://github.com/VerifiedJoseph/intruder-alert/releases/tag/v1.23.5) - 2026-11-02
 
 - Updated spacetime from 7.16.0 to 7.17.0 ([`36a2065`](https://github.com/VerifiedJoseph/intruder-alert/commit/36a20653d47065f9bf5f59cf187f93977dd6d0a0))
