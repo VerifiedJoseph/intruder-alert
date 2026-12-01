@@ -9,6 +9,10 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "phpstan/phpstan"
         update-types: ["version-update:semver-major"]
+    groups:
+      phpstan:
+        patterns:
+          - "phpstan/*"
     cooldown:
       default-days: 7
 
