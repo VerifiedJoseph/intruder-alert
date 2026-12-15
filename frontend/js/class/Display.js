@@ -16,7 +16,7 @@ export class Display {
    */
   #headerDates () {
     document.getElementById('last-updated').innerText = Dataset.getUpdatedDate()
-    document.getElementById('date-since').innerText = ` ${Dataset.getSinceDate()} (${Helper.formatNumber(Dataset.getTotal('date'))} days)`
+    document.getElementById('date-since').innerText = ` ${Dataset.getSinceDate()}`
     document.getElementById('dates').classList.remove('hide')
   }
 
