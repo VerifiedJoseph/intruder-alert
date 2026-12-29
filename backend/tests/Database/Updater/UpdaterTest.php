@@ -85,7 +85,7 @@ class UpdaterTest extends AbstractTestCase
     {
         $this->expectOutputRegex('/Updating Geoip2 database/');
         $this->expectException(AppException::class);
-        $this->expectExceptionMessage('Geoip2 database update failed. Failed to download checksum file');
+        $this->expectExceptionMessage('Geoip2 database update failed. Failed to download checksum for GeoLite2-ASN');
 
         $config = $this->createStub(Config::class);
         $config->method('getMaxMindLicenseKey')->willReturn('qwerty-qwerty');
