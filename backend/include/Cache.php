@@ -88,7 +88,9 @@ final class Cache
      */
     public function save(): void
     {
-        $this->data['expires'] = time() + $this->lifetime;
+        if ($this->data['expires'] === 0) {
+            $this->data['expires'] = time() + $this->lifetime;
+        }
 
         File::write(
             $this->getPath(),

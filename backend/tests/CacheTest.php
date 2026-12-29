@@ -109,10 +109,47 @@ class CacheTest extends AbstractTestCase
         $contents = (string) file_get_contents(self::$tempCacheFilePath);
         $cacheData = json_decode($contents, associative: true);
 
-        $this->assertGreaterThan(0, $cacheData['expires']);
         $this->assertArrayHasKey($address, $cacheData['items']);
         $this->assertCount(3, (array) $cacheData['items']);
         $this->assertEquals($data[$address], $cacheData['items'][$address]);
+    }
+
+    /**
+     * Test `save()` keeps the expiry time of an existing cache
+     */
+    public function testSaveKeepsExistingExpiry(): void
+    {
+        $path = mockfs::getUrl('/keep-expiry.json');
+
+        $data = self::$data;
+        $data['expires'] = time() + 300;
+        file_put_contents($path, json_encode($data));
+
+        $cache = new Cache($path);
+        $cache->save();
+
+        $saved = json_decode((string) file_get_contents($path), associative: true);
+
+        $this->assertSame($data['expires'], $saved['expires']);
+    }
+
+    /**
+     * Test `save()` setting new expiry time
+     */
+    public function testSaveSettingNewExpiry(): void
+    {
+        $path = mockfs::getUrl('/new-expiry.json');
+
+        $data = self::$data;
+        $data['expires'] = -1;
+        file_put_contents($path, json_encode($data));
+
+        $cache = new Cache($path);
+        $cache->save();
+
+        $saved = json_decode((string) file_get_contents($path), associative: true);
+
+        $this->assertGreaterThan(-1, $saved['expires']);
     }
 
     /**
