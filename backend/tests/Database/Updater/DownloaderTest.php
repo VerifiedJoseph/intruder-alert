@@ -46,7 +46,7 @@ class DownloaderTest extends AbstractTestCase
     {
         $this->expectOutputRegex('/Downloading checksum/');
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Failed to download checksum file');
+        $this->expectExceptionMessage('Failed to download checksum for GeoLite2-ASN');
 
         $fetch = $this->createStub(Fetch::class);
         $fetch->method('get')->willThrowException(new FetchException('Request failed'));
@@ -84,7 +84,7 @@ class DownloaderTest extends AbstractTestCase
     {
         $this->expectOutputRegex('/Downloading database/');
         $this->expectException(Exception::class);
-        $this->expectExceptionMessage('Failed to download database file');
+        $this->expectExceptionMessage('Failed to download database for GeoLite2-ASN');
 
         $fetch = $this->createStub(Fetch::class);
         $fetch->method('get')->willThrowException(new FetchException('Request failed'));
