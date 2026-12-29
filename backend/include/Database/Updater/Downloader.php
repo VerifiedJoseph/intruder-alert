@@ -35,17 +35,17 @@ class Downloader
      */
     public function getChecksum(string $edition): string
     {
-        $this->logger->info('Downloading checksum...');
-        $url = $this->url->get($edition, 'tar.gz.sha256');
-
         try {
+            $this->logger->info('Downloading checksum...');
+            $url = $this->url->get($edition, 'tar.gz.sha256');
+
             return $this->fetch->get($url);
         } catch (FetchException $err) {
             $this->logger->info($err->getMessage());
 
             throw new Exception(sprintf(
-                'Failed to download checksum file: %s',
-                $url
+                'Failed to download checksum for %s',
+                $edition
             ));
         }
     }
@@ -60,8 +60,8 @@ class Downloader
     {
         try {
             $this->logger->info('Downloading database...');
-
             $url = $this->url->get($edition, 'tar.gz');
+
             $data = $this->fetch->get($url);
 
             File::write($path, $data);
@@ -69,8 +69,8 @@ class Downloader
             $this->logger->info($err->getMessage());
 
             throw new Exception(sprintf(
-                'Failed to download database file: %s',
-                $url
+                'Failed to download database for %s',
+                $edition
             ));
         }
     }
