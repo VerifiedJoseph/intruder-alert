@@ -38,7 +38,9 @@ class Fetch
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_USERAGENT => $this->useragent
+            CURLOPT_USERAGENT => $this->useragent,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => 30
         ]);
 
         $this->logger->debug('GET request: ' . $url);
