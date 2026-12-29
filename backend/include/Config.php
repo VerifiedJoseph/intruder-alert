@@ -74,7 +74,6 @@ class Config extends AbstractConfig
         $this->check = new Check($this->config);
         $this->check->version(PHP_VERSION, $this->minPhpVersion);
         $this->check->extensions($this->extensions);
-        $this->check->verbose();
     }
 
     /**
@@ -216,6 +215,7 @@ class Config extends AbstractConfig
             require $this->getPath('config.php');
         }
 
+        $this->check->verbose();
         $this->check->timezone();
         $this->check->systemLogTimezone();
         $this->check->dashboardCharts();
