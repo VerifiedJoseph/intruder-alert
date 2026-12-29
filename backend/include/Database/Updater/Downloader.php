@@ -58,10 +58,10 @@ class Downloader
      */
     public function getArchive(string $edition, string $path): void
     {
-        try {
-            $this->logger->info('Downloading database...');
+        $this->logger->info('Downloading database...');
+        $url = $this->url->get($edition, 'tar.gz');
 
-            $url = $this->url->get($edition, 'tar.gz');
+        try {
             $data = $this->fetch->get($url);
 
             File::write($path, $data);
