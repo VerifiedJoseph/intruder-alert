@@ -75,13 +75,13 @@ class Logs
                 $line = new LineExtractor($current);
                 $lineCount += 1;
 
-                $timestamp = Convert::timezone(
-                    $line->getTimestamp(),
-                    $this->config->getSystemLogTimezone(),
-                    $this->config->getTimezone()
-                );
-
                 if ($line->hasBan() === true) {
+                    $timestamp = Convert::timezone(
+                        $line->getTimestamp(),
+                        $this->config->getSystemLogTimezone(),
+                        $this->config->getTimezone()
+                    );
+
                     $banCount += 1;
                     $rows[] = [
                         'ip' => $line->getIp(),
