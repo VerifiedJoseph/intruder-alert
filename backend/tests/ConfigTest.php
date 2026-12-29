@@ -316,6 +316,7 @@ class ConfigTest extends AbstractTestCase
     public function testCheckWithConfigFile(): void
     {
         $contents = "<?php
+            putenv('IA_VERBOSE=true');
             putenv('IA_TIMEZONE=Europe/London');
             putenv('IA_SYSTEM_LOG_TIMEZONE=UTC');
             putenv('IA_DASH_CHARTS=false');
@@ -328,10 +329,12 @@ class ConfigTest extends AbstractTestCase
         $config->setDir(self::$tempPath);
         $config->check();
 
+        $this->assertEquals(2, $config->getLoggingLevel());
         $this->assertEquals('Europe/London', $config->getTimezone());
         $this->assertEquals('UTC', $config->getSystemLogTimezone());
         $this->assertFalse($config->getChartsStatus());
 
+        putenv('IA_VERBOSE');
         putenv('IA_TIMEZONE');
         putenv('IA_SYSTEM_LOG_TIMEZONE');
         putenv('IA_DASH_CHARTS');
