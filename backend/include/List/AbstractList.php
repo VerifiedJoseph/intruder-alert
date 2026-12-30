@@ -12,7 +12,7 @@ abstract class AbstractList
         'list' => []
     ];
 
-    /** @var array<int|string, array<int, string>> $ipList IP addresses for this list */
+    /** @var array<int|string, array<string, true>> $ipList IP addresses for a list, stored as keys */
     protected array $ipList = [];
 
     /** @var ?string $mostBannedParam Data list parameter to use when calculating the most banned */
@@ -61,6 +61,30 @@ abstract class AbstractList
                 $this->data['mostBanned'] = $item[$this->mostBannedParam];
             }
         }
+    }
+
+    /**
+     * Add unique IP address to IP List for list type
+     *
+     * @param int|string $key List type
+     * @param string $address IP address
+     */
+    final protected function addUniqueIp(int|string $key, string $address): void
+    {
+        if (isset($this->ipList[$key][$address]) === false) {
+            $this->ipList[$key][$address] = true;
+        }
+    }
+
+    /**
+     * Returns boolean indicating IP address is unique within IP List for a given list type
+     * @param int|string $key List type
+     * @param string $address IP address
+     * @return bool
+     */
+    final protected function isUniqueIp(int|string $key, string $address)
+    {
+        return array_key_exists($address, $this->ipList[$key]);
     }
 
     /**

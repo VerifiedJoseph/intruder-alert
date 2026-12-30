@@ -30,12 +30,12 @@ class Subnets extends AbstractList
                 'ipCount' => 1,
             ];
 
-            $this->ipList[$subnet][] = $ip['address'];
+            $this->addUniqueIp($subnet, $ip['address']);
         } else {
             $this->data['list'][$subnet]['bans']++;
 
-            if (in_array($ip['address'], $this->ipList[$subnet]) === false) {
-                $this->ipList[$subnet][] = $ip['address'];
+            if ($this->isUniqueIp($subnet, $ip['address']) === false) {
+                $this->addUniqueIp($subnet, $ip['address']);
                 $this->data['list'][$subnet]['ipCount']++;
             }
         }

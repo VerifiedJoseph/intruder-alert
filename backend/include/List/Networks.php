@@ -28,12 +28,12 @@ class Networks extends AbstractList
                 'ipCount' => 1,
             ];
 
-            $this->ipList[$number][] = $ip['address'];
+            $this->addUniqueIp($number, $ip['address']);
         } else {
             $this->data['list'][$number]['bans']++;
 
-            if (in_array($ip['address'], $this->ipList[$number]) === false) {
-                $this->ipList[$number][] = $ip['address'];
+            if ($this->isUniqueIp($number, $ip['address']) === false) {
+                $this->addUniqueIp($number, $ip['address']);
                 $this->data['list'][$number]['ipCount']++;
             }
         }

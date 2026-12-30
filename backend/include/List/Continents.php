@@ -28,12 +28,12 @@ class Continents extends AbstractList
                 'ipCount' => 1
             ];
 
-            $this->ipList[$code][] = $ip['address'];
+            $this->addUniqueIp($code, $ip['address']);
         } else {
-            $this->data['list'][ $code]['bans']++;
+            $this->data['list'][$code]['bans']++;
 
-            if (in_array($ip['address'], $this->ipList[$code]) === false) {
-                $this->ipList[$code][] = $ip['address'];
+            if ($this->isUniqueIp($code, $ip['address']) === false) {
+                $this->addUniqueIp($code, $ip['address']);
                 $this->data['list'][$code]['ipCount']++;
             }
         }

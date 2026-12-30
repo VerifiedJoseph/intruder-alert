@@ -25,12 +25,12 @@ class Dates extends AbstractList
                 'ipCount' => 1,
             ];
 
-            $this->ipList[$date][] = $ip['address'];
+            $this->addUniqueIp($date, $ip['address']);
         } else {
             $this->data['list'][$date]['bans']++;
 
-            if (in_array($ip['address'], $this->ipList[$date]) === false) {
-                $this->ipList[$date][] = $ip['address'];
+            if ($this->isUniqueIp($date, $ip['address']) === false) {
+                $this->addUniqueIp($date, $ip['address']);
                 $this->data['list'][$date]['ipCount']++;
             }
         }
