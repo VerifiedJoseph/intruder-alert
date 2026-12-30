@@ -14,7 +14,7 @@ use IntruderAlert\Logger;
 #[UsesClass(IntruderAlert\Exception\AppException::class)]
 class AbstractDatabaseTest extends AbstractTestCase
 {
-    private function createDatabaseClass(string $databasePath)
+    private function createDatabaseClass(string $databasePath): void
     {
         new class ($databasePath, new Logger('UTC')) extends AbstractDatabase
         {
