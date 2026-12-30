@@ -6,8 +6,6 @@ namespace IntruderAlert\Config;
 
 use DateTimeZone;
 use IntruderAlert\Exception\ConfigException;
-use GeoIp2\Database\Reader;
-use MaxMind\Db\Reader\InvalidDatabaseException;
 
 class Check extends AbstractConfig
 {
