@@ -9,14 +9,12 @@ use IntruderAlert\Config;
 use IntruderAlert\Fetch;
 use IntruderAlert\Logger;
 use IntruderAlert\Exception\FetchException;
-use IntruderAlert\Exception\AppException;
 
 #[CoversClass(Updater::class)]
 #[UsesClass(Config::class)]
 #[UsesClass(Fetch::class)]
 #[UsesClass(Logger::class)]
 #[UsesClass(FetchException::class)]
-#[UsesClass(AppException::class)]
 #[UsesClass(IntruderAlert\Database\Updater\Url::class)]
 #[UsesClass(IntruderAlert\Database\Updater\Downloader::class)]
 #[UsesClass(IntruderAlert\Database\Updater\Extractor::class)]
@@ -81,11 +79,9 @@ class UpdaterTest extends AbstractTestCase
         $updater->run();
     }
 
-    public function testException(): void
+    public function testUpdateFailure(): void
     {
-        $this->expectOutputRegex('/Updating Geoip2 database/');
-        $this->expectException(AppException::class);
-        $this->expectExceptionMessage('Geoip2 database update failed. Failed to download checksum for GeoLite2-ASN');
+        $this->expectOutputRegex('/Geoip2 database update failed. Failed to download checksum for GeoLite2-ASN/');
 
         $config = $this->createStub(Config::class);
         $config->method('getMaxMindLicenseKey')->willReturn('qwerty-qwerty');
