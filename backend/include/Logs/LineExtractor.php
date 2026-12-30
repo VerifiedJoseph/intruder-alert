@@ -18,8 +18,8 @@ class LineExtractor
      /ix
     REGEX;
 
-    /** @var boolean $matched Regex match status */
-    private bool $matched = false;
+    /** @var boolean $foundBan Boolean indicating if a ban was found */
+    private bool $foundBan = false;
 
     /** @var string $ip IP address */
     private string $ip = '';
@@ -32,11 +32,11 @@ class LineExtractor
 
     public function __construct(string $line)
     {
-        $this->regex($line);
+        $this->process($line);
     }
 
     /**
-     * Get IP address found by the regex
+     * Returns IP address
      */
     public function getIp(): string
     {
@@ -44,7 +44,7 @@ class LineExtractor
     }
 
     /**
-     * Get jail found by the regex
+     * Returns jail
      */
     public function getJail(): string
     {
@@ -52,7 +52,7 @@ class LineExtractor
     }
 
     /**
-     * Get timestamp found by the regex
+     * Returns timestamp
      */
     public function getTimestamp(): string
     {
@@ -60,22 +60,22 @@ class LineExtractor
     }
 
     /**
-     * Returns boolean indicating regex found ban
+     * Returns boolean indicating a ban was found
      */
     public function hasBan(): bool
     {
-        return $this->matched;
+        return $this->foundBan;
     }
 
     /**
-     * Run regex on log line
+     * Extract details from log line with regex
      */
-    private function regex(string $line): void
+    private function process(string $line): void
     {
         preg_match($this->regex, $line, $match);
 
-        if ($match !== []) {
-            $this->matched = true;
+        if ($match !== [] && filter_var($match['ip'], FILTER_VALIDATE_IP) !== false) {
+            $this->foundBan = true;
             $this->ip = $match['ip'];
             $this->jail = $match['jail'];
             $this->timestamp = $match['timestamp'];
