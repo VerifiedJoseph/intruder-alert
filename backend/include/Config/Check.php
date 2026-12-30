@@ -6,8 +6,6 @@ namespace IntruderAlert\Config;
 
 use DateTimeZone;
 use IntruderAlert\Exception\ConfigException;
-use GeoIp2\Database\Reader;
-use MaxMind\Db\Reader\InvalidDatabaseException;
 
 class Check extends AbstractConfig
 {
@@ -160,9 +158,6 @@ class Check extends AbstractConfig
             if (file_exists($this->getEnv('COUNTRY_DATABASE')) === false) {
                 throw new ConfigException('GeoLite2 Country database not found [IA_COUNTRY_DATABASE]');
             }
-
-            $this->isDatabaseValid($this->getEnv('ASN_DATABASE'));
-            $this->isDatabaseValid($this->getEnv('COUNTRY_DATABASE'));
 
             $this->config['asn_database_path'] = $this->getEnv('ASN_DATABASE');
             $this->config['country_database_path'] = $this->getEnv('COUNTRY_DATABASE');
@@ -324,22 +319,6 @@ class Check extends AbstractConfig
             }
 
             $this->config['dash_page_size'] = $value;
-        }
-    }
-
-    /**
-     * Check GeoLite2 database is valid
-     *
-     * @param string $path Path of GeoLite2 database
-     *
-     * @throws ConfigException if GeoLite2 database is invalid.
-     */
-    public function isDatabaseValid(string $path): void
-    {
-        try {
-            new Reader($path);
-        } catch (InvalidDatabaseException) {
-            throw new ConfigException('GeoLite2 database is invalid: ' . $path);
         }
     }
 

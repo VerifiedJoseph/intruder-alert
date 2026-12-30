@@ -9,6 +9,7 @@ use IntruderAlert\Database\Country;
 #[CoversClass(Country::class)]
 #[CoversClass(IntruderAlert\Database\AbstractDatabase::class)]
 #[UsesClass(IntruderAlert\Logger::class)]
+#[UsesClass(IntruderAlert\Helper\File::class)]
 #[UsesClass(IntruderAlert\Helper\Output::class)]
 class CountryTest extends AbstractTestCase
 {
