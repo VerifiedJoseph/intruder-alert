@@ -18,7 +18,7 @@ class LineExtractorTest extends AbstractTestCase
     }
 
     /**
-     * Test LogLine class with a IPv4 ban
+     * Test class with an IPv4 ban
      */
     public function testIpv4Ban(): void
     {
@@ -31,7 +31,7 @@ class LineExtractorTest extends AbstractTestCase
     }
 
     /**
-     * Test LogLine class with a IPv6 ban
+     * Test class with an IPv6 ban
      */
     public function testIpv6Ban(): void
     {
@@ -44,12 +44,22 @@ class LineExtractorTest extends AbstractTestCase
     }
 
     /**
-     * Test LogLine class with a line does not contain a ban
+     * Test class with a line that does not contain a ban
      */
     public function testNoBanLine(): void
     {
         $line = new LineExtractor($this->lines[2]['line']);
+        $this->assertFalse($line->hasBan());
+    }
 
+    /**
+     * Test class with a line containing a malformed IP address
+     */
+    public function testMalformedLine(): void
+    {
+        $logLine = '2023-02-05 00:06:57,449 fail2ban.actions        [40619]: NOTICE  [sshd] Ban 81._2.69.144';
+
+        $line = new LineExtractor($logLine);
         $this->assertFalse($line->hasBan());
     }
 }
