@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IntruderAlert\Database;
 
 use IntruderAlert\Logger;
+use IntruderAlert\Helper\File;
 use GeoIp2\Database\Reader;
 use MaxMind\Db\Reader\InvalidDatabaseException;
 use IntruderAlert\Exception\AppException;
@@ -36,7 +37,7 @@ abstract class AbstractDatabase
     protected function load(string $path): void
     {
         try {
-            if (file_exists($path) === false) {
+            if (File::exists($path) === false) {
                 throw new AppException('GeoLite2 database not found: ' . $path);
             }
 

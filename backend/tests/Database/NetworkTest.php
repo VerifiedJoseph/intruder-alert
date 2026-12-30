@@ -9,6 +9,7 @@ use IntruderAlert\Database\Network;
 #[CoversClass(Network::class)]
 #[UsesClass(IntruderAlert\Logger::class)]
 #[UsesClass(IntruderAlert\Database\AbstractDatabase::class)]
+#[UsesClass(IntruderAlert\Helper\File::class)]
 #[UsesClass(IntruderAlert\Helper\Output::class)]
 class NetworkTest extends AbstractTestCase
 {

@@ -10,6 +10,7 @@ use IntruderAlert\Logger;
 
 #[CoversClass(IntruderAlert\Database\AbstractDatabase::class)]
 #[UsesClass(IntruderAlert\Logger::class)]
+#[UsesClass(IntruderAlert\Helper\File::class)]
 #[UsesClass(IntruderAlert\Helper\Output::class)]
 #[UsesClass(IntruderAlert\Exception\AppException::class)]
 class AbstractDatabaseTest extends AbstractTestCase
