@@ -7,7 +7,6 @@ namespace IntruderAlert\Database\Updater;
 use IntruderAlert\Config;
 use IntruderAlert\Fetch;
 use IntruderAlert\Logger;
-use IntruderAlert\Exception\AppException;
 
 class Updater
 {
@@ -55,7 +54,7 @@ class Updater
                     }
                 }
             } catch (\Exception $err) {
-                throw new AppException(sprintf(
+                $this->logger->info(sprintf(
                     'Geoip2 database update failed. %s',
                     $err->getMessage()
                 ));
