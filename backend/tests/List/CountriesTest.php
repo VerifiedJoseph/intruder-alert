@@ -53,6 +53,6 @@ class CountriesTest extends AbstractTestCase
     #[Depends('testAddIp')]
     public function testGet(): void
     {
-        $this->assertEquals(self::$listClass->get(), self::$expected);
+        $this->assertEquals(self::$expected, self::$listClass->get());
     }
 }
