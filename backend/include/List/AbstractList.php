@@ -12,7 +12,7 @@ abstract class AbstractList
         'list' => []
     ];
 
-    /** @var array<int|string, array<int, string>> $ipList IP addresses for this list */
+    /** @var array<int|string, array<string, true>> $ipList IP addresses for a list, stored as keys */
     protected array $ipList = [];
 
     /** @var ?string $mostBannedParam Data list parameter to use when calculating the most banned */
