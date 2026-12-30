@@ -64,6 +64,30 @@ abstract class AbstractList
     }
 
     /**
+     * Add unique IP address to IP List for list type
+     * 
+     * @param int|string $key List type
+     * @param string $address IP address
+     */
+    final protected function addUniqueIp(int|string $key, string $address): void
+    {
+        if (isset($this->ipList[$key][$address]) === false) {
+           $this->ipList[$key][$address] = true;
+        }
+    }
+
+    /**
+     * Returns boolean indicating IP address is unique within IP List for a given list type
+     * @param int|string $key List type
+     * @param string $address IP address
+     * @return bool 
+     */
+    final protected function isUniqueIp(int|string $key, string $address)
+    {
+        return array_key_exists($address, $this->ipList[$key]);
+    }
+
+    /**
      * Order list by bans
      */
     protected function orderList(): void
