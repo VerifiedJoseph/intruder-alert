@@ -27,12 +27,12 @@ class Jails extends AbstractList
                 'bans' => 1
             ];
 
-            $this->ipList[$jail][] = $ip['address'];
+            $this->addUniqueIp($jail, $ip['address']);
         } else {
             $this->data['list'][$jail]['bans']++;
 
-            if (in_array($ip['address'], $this->ipList[$jail]) === false) {
-                $this->ipList[$jail][] = $ip['address'];
+            if ($this->isUniqueIp($jail, $ip['address']) === false) {
+                $this->addUniqueIp($jail, $ip['address']);
                 $this->data['list'][$jail]['ipCount']++;
             }
         }
