@@ -16,7 +16,7 @@ class AbstractDatabaseTest extends AbstractTestCase
 {
     private function createDatabaseClass(string $databasePath)
     {
-        new class($databasePath, new Logger('UTC')) extends AbstractDatabase
+        new class ($databasePath, new Logger('UTC')) extends AbstractDatabase
         {
             public function lookup(string $address): array
             {

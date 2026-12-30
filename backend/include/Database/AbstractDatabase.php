@@ -37,7 +37,7 @@ abstract class AbstractDatabase
     {
         try {
             if (file_exists($path) === false) {
-                throw new AppException('GeoLite2 database not found: ' . $path); 
+                throw new AppException('GeoLite2 database not found: ' . $path);
             }
 
             $this->reader = new Reader($path);
