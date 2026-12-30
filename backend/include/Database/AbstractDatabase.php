@@ -6,6 +6,8 @@ namespace IntruderAlert\Database;
 
 use IntruderAlert\Logger;
 use GeoIp2\Database\Reader;
+use MaxMind\Db\Reader\InvalidDatabaseException;
+use IntruderAlert\Exception\AppException;
 
 abstract class AbstractDatabase
 {
@@ -17,11 +19,31 @@ abstract class AbstractDatabase
 
     /**
      * @param string $path GeoIP database path
+     * @param Logger $logger Logger class instance
      */
     public function __construct(string $path, Logger $logger)
     {
-        $this->reader = new Reader($path);
-        $this->logger = &$logger;
+        $this->logger = $logger;
+        $this->load($path);
+    }
+
+    /**
+     * Load database
+     * @param string $path
+     * @throws AppException if database is not found
+     * @throws AppException if database is invalid
+     */
+    protected function load(string $path): void
+    {
+        try {
+            if (file_exists($path) === false) {
+                throw new AppException('GeoLite2 database not found: ' . $path); 
+            }
+
+            $this->reader = new Reader($path);
+        } catch (InvalidDatabaseException) {
+            throw new AppException('GeoLite2 database is invalid: ' . $path);
+        }
     }
 
     /**
