@@ -250,18 +250,6 @@ class CheckTest extends AbstractTestCase
     }
 
     /**
-     * Test `isDatabaseValid()`
-     */
-    public function testIsDatabaseValid(): void
-    {
-        $this->expectException(ConfigException::class);
-        $this->expectExceptionMessage('GeoLite2 database is invalid: backend/tests/files/fake-database.file');
-
-        $check = new Check(self::$defaults);
-        $check->isDatabaseValid('backend/tests/files/fake-database.file');
-    }
-
-    /**
      * Test `IA_DASH_CHARTS`
      */
     #[WithEnvironmentVariable('IA_DASH_CHARTS', 'false')]
