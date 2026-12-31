@@ -143,6 +143,10 @@ class Config extends AbstractConfig
         return $this->config['log_folder'];
     }
 
+    /**
+     * Returns log paths
+     * @return array<int, string>
+     */
     public function getLogPaths(): array
     {
         return $this->config['log_paths'];
