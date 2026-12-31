@@ -15,22 +15,19 @@ use IntruderAlert\Logs\Logs;
 use IntruderAlert\Helper\File;
 use IntruderAlert\Helper\Json;
 use IntruderAlert\Helper\Timer;
-use IntruderAlert\Exception\LogsException;
 
 class Backend extends AbstractApp
 {
+    protected bool $bansFound = true;
+
     /**
      * Run app
      */
     public function run(): void
     {
-        try {
-            $this->databaseUpdate();
-            $this->processLogs();
-            $this->generateReport();
-        } catch (LogsException $err) {
-            $this->generateErrorReport($err->getMessage());
-        }
+        $this->databaseUpdate();
+        $this->processLogs();
+        $this->generateReport();
     }
 
     /**
@@ -78,15 +75,17 @@ class Backend extends AbstractApp
      */
     private function generateReport(): void
     {
-        $report = new Report(
-            $this->lists->get(),
-            $this->lists->getCounts(),
-            $this->config->getDataFilePath(),
-            $this->config->getTimezone(),
-            $this->logger
-        );
-
-        $report->generate();
+        if ($this->lists->getCounts()['totalBans'] > 0) {
+            (new Report(
+                $this->lists->get(),
+                $this->lists->getCounts(),
+                $this->config->getDataFilePath(),
+                $this->config->getTimezone(),
+                $this->logger
+            ))->generate();
+        } else {
+            $this->generateErrorReport('No bans found');
+        }
     }
 
     /**
