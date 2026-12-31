@@ -9,6 +9,7 @@ use DateTimeZone;
 use IntruderAlert\Ip;
 use IntruderAlert\Cache;
 use IntruderAlert\Fetch;
+use IntruderAlert\Lists;
 use IntruderAlert\Report;
 use IntruderAlert\Database;
 use IntruderAlert\Logs\Logs;
@@ -18,13 +19,16 @@ use IntruderAlert\Helper\Timer;
 
 class Backend extends AbstractApp
 {
-    protected bool $bansFound = true;
+    /** @var Lists $lists */
+    private Lists $lists;
 
     /**
      * Run app
      */
     public function run(): void
     {
+        $this->lists = new Lists();
+
         $this->databaseUpdate();
         $this->processLogs();
         $this->generateReport();

@@ -11,7 +11,6 @@ use IntruderAlert\Config;
 #[UsesClass(Config::class)]
 #[UsesClass(IntruderAlert\App\AbstractApp::class)]
 #[UsesClass(IntruderAlert\Logger::class)]
-#[UsesClass(IntruderAlert\Lists::class)]
 #[UsesClass(IntruderAlert\Helper\Json::class)]
 #[UsesClass(IntruderAlert\Helper\File::class)]
 class FrontendTest extends AbstractTestCase
