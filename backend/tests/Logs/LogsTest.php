@@ -113,7 +113,7 @@ class LogsTest extends AbstractTestCase
     /**
      * Test class with non-existent log file
      */
-    public function testLogsClassWithMissingLogFile(): void
+    public function testLogsClassWithNonExistentLogFile(): void
     {
         $config = $this->createConfigStub();
         $config->method('getLogPaths')->willReturn('./no-found.log');
@@ -148,7 +148,7 @@ class LogsTest extends AbstractTestCase
     }
 
     /**
-     * Test 'Failed to open file' exception in `process()`
+     * Test `process()` with log file that can't be opened
      */
     public function testProcessFailedToOpen(): void
     {

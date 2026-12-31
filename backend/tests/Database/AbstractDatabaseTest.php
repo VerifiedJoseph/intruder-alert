@@ -27,14 +27,14 @@ class AbstractDatabaseTest extends AbstractTestCase
     }
 
     /**
-     * Test `load()` with not existent database file
+     * Test `load()` with non-existent database file
      */
-    public function testLoadWithNotExistentFile(): void
+    public function testLoadWithNonExistentFile(): void
     {
         $this->expectException(AppException::class);
-        $this->expectExceptionMessage('GeoLite2 database not found: ./existent-db.mmdb');
+        $this->expectExceptionMessage('GeoLite2 database not found: ./non-existent-db.mmdb');
 
-        $this->createDatabaseClass('./existent-db.mmdb');
+        $this->createDatabaseClass('./non-existent-db.mmdb');
     }
 
     /**
