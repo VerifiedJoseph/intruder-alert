@@ -6,7 +6,6 @@ namespace IntruderAlert\App;
 
 use IntruderAlert\Config;
 use IntruderAlert\Logger;
-use IntruderAlert\Lists;
 
 abstract class AbstractApp
 {
@@ -15,9 +14,6 @@ abstract class AbstractApp
 
     /** @var Logger $logger */
     protected Logger $logger;
-
-    /** @var Lists $lists */
-    protected Lists $lists;
 
     /**
      * @param Config $config
@@ -29,7 +25,5 @@ abstract class AbstractApp
             $this->config->getTimezone(),
             $this->config->getLoggingLevel()
         );
-
-        $this->lists = new Lists();
     }
 }

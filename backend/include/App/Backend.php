@@ -8,7 +8,9 @@ use DateTimeImmutable;
 use DateTimeZone;
 use IntruderAlert\Ip;
 use IntruderAlert\Cache;
+use IntruderAlert\Config;
 use IntruderAlert\Fetch;
+use IntruderAlert\Lists;
 use IntruderAlert\Report;
 use IntruderAlert\Database;
 use IntruderAlert\Logs\Logs;
@@ -18,7 +20,16 @@ use IntruderAlert\Helper\Timer;
 
 class Backend extends AbstractApp
 {
-    protected bool $bansFound = true;
+    /** @var Lists $lists */
+    private Lists $lists;
+
+    /** {@inheritDoc} */
+    public function __construct(Config $config)
+    {
+        parent::__construct($config);
+
+        $this->lists = new Lists();
+    }
 
     /**
      * Run app
