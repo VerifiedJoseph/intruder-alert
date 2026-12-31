@@ -111,14 +111,14 @@ class CheckTest extends AbstractTestCase
     /**
      * Test `IA_LOG_PATHS`
      */
-    #[WithEnvironmentVariable('IA_LOG_PATHS', 'backend/tests/files/logs/has-bans/fail2ban.log')]
+    #[WithEnvironmentVariable('IA_LOG_PATHS', 'has-bans/fail2ban.log, ,no-bans/fail2ban.log')]
     public function testLogPaths(): void
     {
         $check = new Check(self::$defaults);
         $check->logPaths();
         $config = $check->getConfig();
 
-        $this->assertEquals('backend/tests/files/logs/has-bans/fail2ban.log', $config['log_paths']);
+        $this->assertEquals(['has-bans/fail2ban.log', 'no-bans/fail2ban.log'], $config['log_paths']);
     }
 
     /**

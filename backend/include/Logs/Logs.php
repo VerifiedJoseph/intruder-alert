@@ -117,11 +117,10 @@ class Logs
      */
     private function getFiles(): array
     {
-        if ($this->config->getLogPaths() !== '') {
-            $paths = array_unique(explode(',', $this->config->getLogPaths()));
+        if ($this->config->getLogPaths() !== []) {
             $files = [];
 
-            foreach ($paths as $path) {
+            foreach ($this->config->getLogPaths() as $path) {
                 $files[] = new SplFileInfo($path);
             }
 

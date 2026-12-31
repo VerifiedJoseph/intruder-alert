@@ -63,7 +63,7 @@ class BackendTest extends AbstractTestCase
 
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/has-bans/fail2ban.log');
+        $config->method('getLogPaths')->willReturn(['./backend/tests/files/logs/has-bans/fail2ban.log']);
 
         $backend = new Backend($config);
         $backend->run();
@@ -104,7 +104,7 @@ class BackendTest extends AbstractTestCase
 
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/has-bans/fail2ban.log');
+        $config->method('getLogPaths')->willReturn(['./backend/tests/files/logs/has-bans/fail2ban.log']);
 
         $backend = new Backend($config);
         $backend->run();
@@ -119,7 +119,7 @@ class BackendTest extends AbstractTestCase
 
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/no-bans/fail2ban.log');
+        $config->method('getLogPaths')->willReturn(['./backend/tests/files/logs/no-bans/fail2ban.log']);
 
         $backend = new Backend($config);
         $backend->run();

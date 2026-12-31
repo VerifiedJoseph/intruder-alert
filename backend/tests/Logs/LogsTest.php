@@ -79,8 +79,13 @@ class LogsTest extends AbstractTestCase
     {
         $this->expectOutputRegex('/Found 2 bans in all files/');
 
+        $paths = [
+            './backend/tests/files/logs/has-bans/fail2ban.log',
+            './backend/tests/files/logs/no-bans/fail2ban.log'
+        ];
+
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/has-bans/fail2ban.log');
+        $config->method('getLogPaths')->willReturn($paths);
 
         $logs = new Logs($config, self::$logger);
         $rows = $logs->process();
@@ -100,7 +105,7 @@ class LogsTest extends AbstractTestCase
     public function testLogsClassWithNoBansFile(): void
     {
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/no-bans/fail2ban.log');
+        $config->method('getLogPaths')->willReturn(['./backend/tests/files/logs/no-bans/fail2ban.log']);
 
         $this->expectOutputRegex('/Scanned 1 lines and found 0 bans/');
 
@@ -116,7 +121,7 @@ class LogsTest extends AbstractTestCase
     public function testLogsClassWithNonExistentLogFile(): void
     {
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn('./no-found.log');
+        $config->method('getLogPaths')->willReturn(['./no-found.log']);
 
         $this->expectOutputRegex('/Failed to read file: .\/no-found\.log/');
 
@@ -137,7 +142,7 @@ class LogsTest extends AbstractTestCase
 
         //$logs = sprintf('%s,./backend/tests/files/logs/has-bans/fail2ban.log', $file);
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn($file);
+        $config->method('getLogPaths')->willReturn([$file]);
 
         $this->expectOutputRegex('/File is empty: mfs:\/\/\/empty.log/');
 
@@ -157,7 +162,7 @@ class LogsTest extends AbstractTestCase
         file_put_contents($file, 'hello');
 
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn($file);
+        $config->method('getLogPaths')->willReturn([$file]);
 
         stream_context_set_default(
             [

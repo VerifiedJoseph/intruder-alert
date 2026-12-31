@@ -143,7 +143,7 @@ class ConfigTest extends AbstractTestCase
     public function testGetLogPaths(): void
     {
         $config = new Config();
-        $this->assertEquals(self::$defaults['log_paths'], $config->getLogPaths());
+        $this->assertEquals([], $config->getLogPaths());
     }
 
     /**
@@ -356,7 +356,7 @@ class ConfigTest extends AbstractTestCase
         $config->setDir(mockfs::getUrl('/'));
         $config->checkCli('cli');
 
-        $this->assertEquals($log, $config->getLogPaths());
+        $this->assertEquals([$log], $config->getLogPaths());
         $this->assertEquals('qwerty', $config->getMaxMindLicenseKey());
 
         putenv('IA_LOG_PATHS');

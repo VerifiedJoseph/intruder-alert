@@ -50,7 +50,7 @@ class Config extends AbstractConfig
 
     /** @var array<string, mixed> $config Loaded config */
     private array $config = [
-        'log_paths' => '',
+        'log_paths' => [],
         'log_folder' => '',
         'maxmind_license_key' => '',
         'asn_database_path' => '',
@@ -143,7 +143,11 @@ class Config extends AbstractConfig
         return $this->config['log_folder'];
     }
 
-    public function getLogPaths(): string
+    /**
+     * Returns log paths
+     * @return array<int, string>
+     */
+    public function getLogPaths(): array
     {
         return $this->config['log_paths'];
     }
