@@ -349,7 +349,7 @@ class ConfigTest extends AbstractTestCase
         mkdir(mockfs::getUrl('/data/geoip2'), recursive: true);
 
         $log = 'backend/tests/files/logs/has-bans/fail2ban.log';
-        putenv('IA_LOG_PATHS=,,' . $log);
+        putenv('IA_LOG_PATHS=' . $log);
         putenv('IA_MAXMIND_LICENSE_KEY=qwerty');
 
         $config = new Config();
