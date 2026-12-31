@@ -8,14 +8,10 @@ use MockFileSystem\MockFileSystem as mockfs;
 use IntruderAlert\Config;
 use IntruderAlert\Logger;
 use IntruderAlert\Logs\Logs;
-use IntruderAlert\Exception\AppException;
-use IntruderAlert\Exception\LogsException;
 
 #[CoversClass(Logs::class)]
 #[UsesClass(Config::class)]
 #[UsesClass(Logger::class)]
-#[UsesClass(AppException::class)]
-#[UsesClass(LogsException::class)]
 #[UsesClass(IntruderAlert\Helper\Output::class)]
 #[UsesClass(IntruderAlert\Helper\Timer::class)]
 #[UsesClass(IntruderAlert\Helper\Convert::class)]
@@ -107,27 +103,27 @@ class LogsTest extends AbstractTestCase
         $config->method('getLogPaths')->willReturn('./backend/tests/files/logs/no-bans/fail2ban.log');
 
         $this->expectOutputRegex('/Scanned 1 lines and found 0 bans/');
-        $this->expectException(LogsException::class);
-        $this->expectExceptionMessage('No bans found');
 
         $logs = new Logs($config, self::$logger);
-        $logs->process();
+        $rows = $logs->process();
+
+        $this->assertSame([], $rows);
     }
 
     /**
-     * Test 'Failed to read file' AppException
+     * Test class with non-existent log file
      */
-    public function testLogsClassWithMissingLogFile(): void
+    public function testLogsClassWithNonExistentLogFile(): void
     {
         $config = $this->createConfigStub();
         $config->method('getLogPaths')->willReturn('./no-found.log');
 
-        $this->expectOutputRegex('/Processing .\/no-found.log/');
-        $this->expectException(AppException::class);
-        $this->expectExceptionMessage('App error: Failed to read file');
+        $this->expectOutputRegex('/Failed to read file: .\/no-found\.log/');
 
         $logs = new Logs($config, self::$logger);
-        $logs->process();
+        $rows = $logs->process();
+
+        $this->assertSame([], $rows);
     }
 
     /**
@@ -139,18 +135,20 @@ class LogsTest extends AbstractTestCase
         $file = mockfs::getUrl('/empty.log');
         touch($file);
 
-        $logs = sprintf('%s,./backend/tests/files/logs/has-bans/fail2ban.log', $file);
+        //$logs = sprintf('%s,./backend/tests/files/logs/has-bans/fail2ban.log', $file);
         $config = $this->createConfigStub();
-        $config->method('getLogPaths')->willReturn($logs);
+        $config->method('getLogPaths')->willReturn($file);
 
-        $this->expectOutputRegex('/File is empty. Skipping/');
+        $this->expectOutputRegex('/File is empty: mfs:\/\/\/empty.log/');
 
         $logs = new Logs($config, self::$logger);
-        $logs->process();
+        $rows = $logs->process();
+
+        $this->assertSame([], $rows);
     }
 
     /**
-     * Test 'Failed to open file' exception in `process()`
+     * Test `process()` with log file that can't be opened
      */
     public function testProcessFailedToOpen(): void
     {
@@ -169,11 +167,11 @@ class LogsTest extends AbstractTestCase
             ]
         );
 
-        $this->expectException(AppException::class);
-        $this->expectExceptionMessage('App error: Failed to open file: ' . $file);
-        $this->expectOutputRegex('/Processing/');
+        $this->expectOutputRegex('/Failed to open file: mfs:\/\/\/file\.log/');
 
         $logs = new Logs($config, self::$logger);
-        $logs->process();
+        $rows = $logs->process();
+
+        $this->assertSame([], $rows);
     }
 }

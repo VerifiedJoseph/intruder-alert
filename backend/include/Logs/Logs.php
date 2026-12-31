@@ -8,8 +8,6 @@ use IntruderAlert\Config;
 use IntruderAlert\Logger;
 use IntruderAlert\Helper\Timer;
 use IntruderAlert\Helper\Convert;
-use IntruderAlert\Exception\AppException;
-use IntruderAlert\Exception\LogsException;
 use SplFileInfo;
 use RegexIterator;
 use RecursiveDirectoryIterator;
@@ -54,11 +52,12 @@ class Logs
             $this->logger->info('Processing ' . $file->getPathname());
 
             if ($file->isReadable() === false) {
-                throw new AppException('Failed to read file: ' . $file->getPathname());
+                $this->logger->info('Failed to read file: ' . $file->getPathname());
+                continue;
             }
 
             if ($file->getSize() === 0) {
-                $this->logger->info('File is empty. Skipping ' . $file->getPathname());
+                $this->logger->info('File is empty: ' . $file->getPathname());
                 continue;
             }
 
@@ -68,7 +67,8 @@ class Logs
             $fp = @gzopen($file->getPathname(), 'r');
 
             if ($fp === false) {
-                throw new AppException('Failed to open file: ' . $file->getPathname());
+                $this->logger->info('Failed to open file: ' . $file->getPathname());
+                continue;
             }
 
             while ($current = fgets($fp)) {
@@ -102,10 +102,6 @@ class Logs
             );
 
             $this->logger->info($message);
-        }
-
-        if (count($rows) === 0) {
-            throw new LogsException('No bans found');
         }
 
         $totalBans = number_format(count($rows));
