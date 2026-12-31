@@ -209,7 +209,6 @@ class ConfigTest extends AbstractTestCase
 
         $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('config');
-        $property->setAccessible(true);
         $property->setValue($config, ['maxmind_license_key' => 'qwerty']);
 
         $this->assertEquals(
@@ -227,7 +226,6 @@ class ConfigTest extends AbstractTestCase
 
         $reflection = new ReflectionClass($config);
         $property = $reflection->getProperty('config');
-        $property->setAccessible(true);
         $property->setValue($config, ['maxmind_license_key' => 'qwerty']);
 
         $this->assertEquals(

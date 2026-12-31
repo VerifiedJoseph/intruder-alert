@@ -55,7 +55,6 @@ class ReportTest extends AbstractTestCase
 
         $reflection = new ReflectionClass($report);
         $property = $reflection->getProperty('date');
-        $property->setAccessible(true);
         $property->setValue($report, new DateTimeImmutable('2024-03-13 00:00:00'));
 
         $report->generate();
