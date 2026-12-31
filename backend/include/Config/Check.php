@@ -75,7 +75,7 @@ class Check extends AbstractConfig
     }
 
     /**
-     * Check log paths
+     * Check and format log paths
      *
      * @throws ConfigException if `IA_LOG_PATHS` environment variable is empty.
      * @throws ConfigException if Fail2ban log folder does not exist.
@@ -87,7 +87,18 @@ class Check extends AbstractConfig
             throw new ConfigException('fail2ban log paths variable can not be empty [IA_LOG_PATHS]');
         }
 
-        $this->config['log_paths'] = $this->getEnv('LOG_PATHS');
+        $paths = [];
+        foreach (explode(',', $this->getEnv('LOG_PATHS')) as $path) {
+            $path = trim($path);
+
+            if ($path === '') {
+                continue;
+            }
+
+            $paths[] = $path;
+        }
+
+        $this->config['log_paths'] = array_unique($paths);
     }
 
     /**

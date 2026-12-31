@@ -143,7 +143,7 @@ class ConfigTest extends AbstractTestCase
     public function testGetLogPaths(): void
     {
         $config = new Config();
-        $this->assertEquals(self::$defaults['log_paths'], $config->getLogPaths());
+        $this->assertEquals([], $config->getLogPaths());
     }
 
     /**
@@ -349,14 +349,14 @@ class ConfigTest extends AbstractTestCase
         mkdir(mockfs::getUrl('/data/geoip2'), recursive: true);
 
         $log = 'backend/tests/files/logs/has-bans/fail2ban.log';
-        putenv('IA_LOG_PATHS=' . $log);
+        putenv('IA_LOG_PATHS=,,' . $log);
         putenv('IA_MAXMIND_LICENSE_KEY=qwerty');
 
         $config = new Config();
         $config->setDir(mockfs::getUrl('/'));
         $config->checkCli('cli');
 
-        $this->assertEquals($log, $config->getLogPaths());
+        $this->assertEquals([$log], $config->getLogPaths());
         $this->assertEquals('qwerty', $config->getMaxMindLicenseKey());
 
         putenv('IA_LOG_PATHS');
