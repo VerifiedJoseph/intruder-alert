@@ -21,7 +21,7 @@ RUN npm ci --ignore-scripts
 # Build (esbuild)
 RUN npm run build
 
-FROM php:8.3.37-fpm-alpine3.24@sha256:1180fcd9c96923142c08b3bb6b7fac865dbf3c802fc9f42982e5323aedee97a8
+FROM php:8.3.38-fpm-alpine3.24@sha256:65835313b99a034597806dd4c608e95febde69e1e0b354d8669c0ad149c1a4ee
 ENV IA_DOCKER=true
 
 # Install packages
