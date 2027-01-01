@@ -11,12 +11,13 @@ import { Display } from './class/Display.js'
 import { Pagination } from './class/Pagination.js'
 import { Helper } from './class/Helper.js'
 import { CreateTable } from './class/CreateTable.js'
+import { Log } from './class/Log.js'
 
 let table = {}
 let chart = {}
 
 /** @type Display */
-let display
+let display = new Display()
 
 /** @type Plot */
 let plot = new Plot()
@@ -323,6 +324,7 @@ function updateDashboard (response) {
 
   Dataset.init(response.dataset)
   Settings.init(response.settings)
+  Log.init(response.log)
 
   display.render()
 
@@ -384,12 +386,14 @@ fetchData()
 
     return response.json()
   }).then(response => {
+    Settings.init(response.settings)
+    Log.init(response.log)
+
     if (response.error === true) {
       throw new Error(response.message)
     }
 
     Dataset.init(response.dataset)
-    Settings.init(response.settings)
 
     table = {
       filter: new TableFilter(),
@@ -407,7 +411,6 @@ fetchData()
       }
     }
 
-    display = new Display()
     display.render()
 
     document.getElementById('loading').classList.add('hide')
@@ -429,6 +432,8 @@ fetchData()
   }).catch(error => {
     document.getElementById('loading').classList.add('hide')
     Helper.errorMessage(error.message)
+
+    display.renderError()
   })
 
 const body = document.querySelector('body')

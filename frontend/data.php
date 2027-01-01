@@ -20,7 +20,14 @@ try {
 } catch (AppException | ConfigException $err) {
     $data = Json::encode([
         'error' => true,
-        'message' => $err->getMessage()
+        'message' => $err->getMessage(),
+        'settings' => [
+             'features' => [
+                'daemonLog' => false,
+            ],
+            'version' => $config->getVersion()
+        ],
+        'log' => []
     ]);
 } finally {
     header('cache-control: no-cache');

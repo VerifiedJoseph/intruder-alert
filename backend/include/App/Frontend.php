@@ -16,29 +16,7 @@ class Frontend extends AbstractApp
     {
         $path = $this->config->getDataFilePath();
 
-        if (File::exists($path) === false) {
-            return Json::encode([
-                'error' => true,
-                'message' => 'No data. Is the backend script setup?'
-            ]);
-        }
-
-        $data = Json::decode(File::read($path));
-
-        $hash = $_POST['hash'] ?? '';
-        if ($hash !== '') {
-            if ($hash !== $data['dataset']['hash']) {
-                $data['hasUpdates'] = true;
-            } else {
-                return Json::encode([]);
-            }
-        }
-
-        if ($this->config->getDashDaemonLogStatus() === false) {
-            unset($data['dataset']['log']);
-        }
-
-        $data['settings'] = [
+        $settings = [
             'features' => [
                 'charts' => $this->config->getChartsStatus(),
                 'updates' => $this->config->getDashUpdatesStatus(),
@@ -51,6 +29,33 @@ class Frontend extends AbstractApp
             'timezone' => $this->config->getTimezone(),
             'version' => $this->config->getVersion()
         ];
+
+        if (File::exists($path) === false) {
+            $settings['features']['daemonLog'] = false;
+
+            return Json::encode([
+                'error' => true,
+                'message' => 'No data. Is the backend script setup?',
+                'settings' => $settings,
+                'log' => []
+            ]);
+        }
+
+        $data = Json::decode(File::read($path));
+        $data['settings'] = $settings;
+
+        if ($this->config->getDashDaemonLogStatus() === false) {
+            $data['log'] = [];
+        }
+
+        $hash = $_POST['hash'] ?? '';
+        if ($hash !== '') {
+            if ($hash !== $data['dataset']['hash']) {
+                $data['hasUpdates'] = true;
+            } else {
+                return Json::encode([]);
+            }
+        }
 
         return Json::encode($data);
     }

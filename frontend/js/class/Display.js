@@ -1,13 +1,25 @@
 import { Dataset } from './Dataset.js'
 import { Settings } from './Settings.js'
+import { Log } from './Log.js'
 import { Helper } from './Helper.js'
 
 export class Display {
+  /**
+   * Render dashboard
+   */
   render () {
     this.#headerDates()
     this.#headerVersion()
     this.#globalStats()
     this.#mostBanned()
+    this.#daemonLog()
+  }
+
+  /**
+   * Render dashboard startup error
+   */
+  renderError () {
+    this.#headerVersion()
     this.#daemonLog()
   }
 
@@ -90,7 +102,7 @@ export class Display {
     div.innerText = ''
 
     if (Settings.isDaemonLogEnabled() === true) {
-      Dataset.getDaemonLog().forEach(item => {
+      Log.getEntries().forEach(item => {
         const entry = document.createElement('div')
         entry.innerText = item
 
