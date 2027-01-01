@@ -96,11 +96,6 @@ class Config extends AbstractConfig
         return $this->path . $file;
     }
 
-    public function getVersion(): string
-    {
-        return Version::get();
-    }
-
     /**
      * Returns user agent
      * @return non-empty-string
@@ -109,7 +104,7 @@ class Config extends AbstractConfig
     {
         return sprintf(
             'Intruder Alert/%s (+https://github.com/VerifiedJoseph/intruder-alert)',
-            $this->getVersion()
+            Version::get()
         );
     }
 

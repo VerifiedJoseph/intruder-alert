@@ -6,9 +6,11 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
 use IntruderAlert\App\Frontend;
 use IntruderAlert\Config;
+use IntruderAlert\Version;
 
 #[CoversClass(Frontend::class)]
-#[UsesClass(Config::class)]
+#[UsesClass(IntruderAlert\Config::class)]
+#[UsesClass(IntruderAlert\Version::class)]
 #[UsesClass(IntruderAlert\App\AbstractApp::class)]
 #[UsesClass(IntruderAlert\Logger::class)]
 #[UsesClass(IntruderAlert\Helper\Json::class)]
@@ -36,7 +38,7 @@ class FrontendTest extends AbstractTestCase
                 'pageSize' => 50
             ],
             'timezone' => 'Europe/London',
-            'version' => 'v0.0.0'
+            'version' => Version::get()
         ];
 
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
@@ -127,7 +129,7 @@ class FrontendTest extends AbstractTestCase
                     'pageSize' => 25
                 ],
                 'timezone' => 'Europe/London',
-                'version' => 'v0.0.0'
+                'version' => Version::get()
             ],
         ]);
 
@@ -151,7 +153,6 @@ class FrontendTest extends AbstractTestCase
         $config->method('getChartsStatus')->willReturn(true);
         $config->method('getDashUpdatesStatus')->willReturn(true);
         $config->method('getTimezone')->willReturn('Europe/London');
-        $config->method('getVersion')->willReturn('v0.0.0');
 
         return $config;
     }

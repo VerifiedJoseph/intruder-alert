@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace IntruderAlert\App;
 
+use IntruderAlert\Version;
 use IntruderAlert\Helper\File;
 use IntruderAlert\Helper\Json;
 
@@ -27,7 +28,7 @@ class Frontend extends AbstractApp
                 'pageSize' => $this->config->getDashPageSize()
             ],
             'timezone' => $this->config->getTimezone(),
-            'version' => $this->config->getVersion()
+            'version' => Version::get()
         ];
 
         if (File::exists($path) === false) {
