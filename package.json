@@ -11,7 +11,7 @@
     "watch": "node ./esbuild/watch.js"
   },
   "dependencies": {
-    "chart.js": "^4.6.2",
+    "chart.js": "^4.6.4",
     "spacetime": "^7.18.0"
   }
 }
