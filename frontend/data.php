@@ -1,6 +1,7 @@
 <?php
 
 use IntruderAlert\Config;
+use IntruderAlert\Version;
 use IntruderAlert\App\Frontend;
 use IntruderAlert\Exception\AppException;
 use IntruderAlert\Exception\ConfigException;
@@ -25,7 +26,7 @@ try {
              'features' => [
                 'daemonLog' => false,
             ],
-            'version' => $config->getVersion()
+            'version' => Version::get()
         ],
         'log' => []
     ]);
