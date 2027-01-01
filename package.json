@@ -12,6 +12,6 @@
   },
   "dependencies": {
     "chart.js": "^4.6.2",
-    "spacetime": "^7.18.0"
+    "spacetime": "^7.20.0"
   }
 }
