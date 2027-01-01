@@ -65,11 +65,11 @@ class ReportTest extends AbstractTestCase
         $this->assertGreaterThan(0, strtotime($actual['dataset']['updated']));
         $this->assertMatchesRegularExpression(
             '/Last run: ([\d]{4}-[\d]{2}-[\d]{2} [\d]{2}:[\d]{2}:[\d]{2})/',
-            $actual['dataset']['log'][0]
+            $actual['log'][0]
         );
 
         $actual['dataset']['updated'] = '2024-03-13 00:00:00';
-        $actual['dataset']['log'] = [];
+        $actual['log'] = [];
 
         $this->assertEquals($expected, $actual);
     }
