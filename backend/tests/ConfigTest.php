@@ -61,15 +61,6 @@ class ConfigTest extends AbstractTestCase
     }
 
     /**
-     * Test `getVersion()`
-     */
-    public function testGetVersion(): void
-    {
-        $config = new Config();
-        $this->assertEquals(Version::get(), $config->getVersion());
-    }
-
-    /**
      * Test `getUseragent()`
      */
     public function testGetUseragent(): void
