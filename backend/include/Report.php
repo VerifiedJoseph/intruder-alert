@@ -28,7 +28,7 @@ class Report
     /** @var string $path Path to save the generated report */
     private string $path = '';
 
-    /** @var DateTime $data */
+    /** @var DateTimeImmutable $data */
     private DateTimeImmutable $date;
 
     /**
@@ -66,8 +66,8 @@ class Report
         $data['dataset']['updated'] = $this->date->format('Y-m-d H:i:s');
         $data['dataset']['hash'] = sha1($data['dataset']['updated']);
         $data['dataset']['dataSince'] = $this->getDataSinceDate();
-        $data['dataset']['log'] = $this->logger->getEntries();
-        $data['dataset']['log'][] = 'Last run: ' . $this->date->format('Y-m-d H:i:s e');
+        $data['log'] = $this->logger->getEntries();
+        $data['log'][] = 'Last run: ' . $this->date->format('Y-m-d H:i:s e');
 
         File::write(
             $this->path,

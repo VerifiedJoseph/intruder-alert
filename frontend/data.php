@@ -1,6 +1,7 @@
 <?php
 
 use IntruderAlert\Config;
+use IntruderAlert\Version;
 use IntruderAlert\App\Frontend;
 use IntruderAlert\Exception\AppException;
 use IntruderAlert\Exception\ConfigException;
@@ -20,7 +21,14 @@ try {
 } catch (AppException | ConfigException $err) {
     $data = Json::encode([
         'error' => true,
-        'message' => $err->getMessage()
+        'message' => $err->getMessage(),
+        'settings' => [
+             'features' => [
+                'daemonLog' => false,
+            ],
+            'version' => Version::get()
+        ],
+        'log' => []
     ]);
 } finally {
     header('cache-control: no-cache');

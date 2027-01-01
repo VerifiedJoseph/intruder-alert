@@ -107,7 +107,11 @@ class Backend extends AbstractApp
         $data = [
             'error' => true,
             'message' => $message,
-            'updated' => $date->format('Y-m-d H:i:s')
+            'updated' => $date->format('Y-m-d H:i:s'),
+            'log' => [
+                ...$this->logger->getEntries(),
+                'Last run: ' . $date->format('Y-m-d H:i:s e')
+            ]
         ];
 
         File::write(

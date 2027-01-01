@@ -57,7 +57,7 @@ class FrontendTest extends AbstractTestCase
     /**
      * Test `getJsonReport()` with dashboard daemon log disabled
      */
-    public function testGetJsonReportNoDaemonLog(): void
+    public function testGetJsonReportEmptyDaemonLog(): void
     {
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
         $config = $this->createConfigStub();
@@ -67,7 +67,7 @@ class FrontendTest extends AbstractTestCase
         $app = new Frontend($config);
         $actual = json_decode($app->getJsonReport(), associative: true);
 
-        $this->assertArrayNotHasKey('log', $actual);
+        $this->assertSame([], $actual['log']);
         $this->assertFalse($actual['settings']['features']['daemonLog']);
     }
 
@@ -114,12 +114,28 @@ class FrontendTest extends AbstractTestCase
     {
         $expected = (string) json_encode([
             'error' => true,
-            'message' => 'No data. Is the backend script setup?'
+            "log" => [],
+            'message' => 'No data. Is the backend script setup?',
+            'settings' => [
+                'features' => [
+                    'charts' => true,
+                    'updates' => true,
+                    'daemonLog' => false
+                ],
+                'defaults' => [
+                    'chart' => 'last24hours',
+                    'pageSize' => 25
+                ],
+                'timezone' => 'Europe/London',
+                'version' => 'v0.0.0'
+            ],
         ]);
 
         /** @var Config&\PHPUnit\Framework\MockObject\Stub */
         $config = $this->createConfigStub();
         $config->method('getDataFilePath')->willReturn('no-data-file.json');
+        $config->method('getDashDefaultChart')->willReturn('last24hours');
+        $config->method('getDashPageSize')->willReturn(25);
 
         $app = new Frontend($config);
 
