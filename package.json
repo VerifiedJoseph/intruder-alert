@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "globals": "^17.14.0",
+    "globals": "^17.15.1",
     "oxlint": "^1.95.0"
   },
   "scripts": {
